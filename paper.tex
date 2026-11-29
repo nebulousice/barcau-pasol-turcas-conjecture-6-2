@@ -29,7 +29,7 @@
 
 \title[A line-direction lemma for transversal differences]{A line-direction lemma for the transversal difference number of $(\mathbb{Z}/p^2\mathbb{Z})^2$}
 \author{Sukhraj Sachdeva}
-\date{2026-11-27. DOI: \href{https://doi.org/10.5281/zenodo.24594748}{10.5281/zenodo.24594748}}
+\date{2026-11-27; wording revised 2026-11-29. DOI: \href{https://doi.org/10.5281/zenodo.24594748}{10.5281/zenodo.24594748}}
 \subjclass[2020]{Primary 11B13; Secondary 11P70, 20K01}
 \keywords{transversal, difference set, sumset, finite abelian group, transversal difference number}
 
@@ -40,11 +40,12 @@ Barcau, Pa\c{s}ol and \c{T}urca\c{s} conjectured that every transversal \(T\) of
 They write each transversal through a function \(f\colon\F_p^2\to\F_p^2\), and for each \(u\in\F_p^2\) the differences of \(T\) that reduce to \(u\) modulo \(p\) correspond to a set \(A_u(f)\subseteq\F_p^2\).
 The conjectured bound holds whenever \(A_u(f)\) lies on an affine line for some \(u\ne0\).
 This lemma was also obtained, earlier on the same day, by Leshner using the AI system Codex \cite{leshner}.
-We give an independent proof, which avoids Kneser's theorem, and we claim no priority.
+We give an independent proof, which avoids Kneser's theorem.
 As consequences, every transversal has at least \(3p^2-2\) differences, the case \(p=3\) (known by computation) follows by hand, and the conjecture is equivalent to its restriction to functions for which no such \(u\) exists.
 This remaining case is not settled here.
+After this work was completed, Mapika posted a proof of the full conjecture for every odd prime, formalized in Lean \cite{mapika}; we have not checked it.
 A computer-assisted proof of the case \(p=7\) has been claimed in \cite{leshner}; we have not checked it.
-This human-directed research was produced with the help of AI tools and checked by AI referees; additional verification may still be required.
+Disclosure: Human researcher assisted by AI systems during search, proof drafting, and verification. Internally audited and computationally verified, externally unrefereed.
 \end{abstract}
 \maketitle
 
@@ -95,7 +96,8 @@ Three consequences follow (Section~\ref{sec:statements}).
 \end{itemize}
 We do not settle the functions with no line direction.
 A computer-assisted proof of the case \(p=7\) has been claimed in \cite{leshner}; we have not checked it.
-Beyond that, the conjecture remains open as far as we know.
+After this work was completed, Mapika posted a proof of the full Conjecture~\ref{conj:BPT} for every odd prime, formalized in Lean \cite{mapika} (pull request opened 2026-11-28 at 02:45 UTC and merged at 08:51 UTC).
+Our partial result was obtained independently of it, and we have not built or checked that Lean file.
 
 \subsection{Prior work and credit}\label{sec:prior}
 The statement of Theorem~\ref{thm:main}(a) was posted publicly earlier on the same day as this work, 2026-11-27, by Leshner with Codex \cite{leshner}, as a ``projection bound for every odd prime''.
@@ -104,7 +106,6 @@ Our work was done independently and was posted later the same day.
 Our proof covers \(T_f\) by cosets of a cyclic subgroup and uses an elementary lemma on two transversals (Lemma~\ref{lem:cross}) in place of Kneser's theorem.
 Their lemma, together with the count in the proof of Corollary~\ref{cor:lower}, also gives Corollaries~\ref{cor:lower}--\ref{cor:p3}.
 The same pull request additionally claims a computer-assisted proof that \(\delta(G_7,H_7)=169\); we have not checked that claim.
-We claim no priority for Theorem~\ref{thm:main}(a) or for any of the corollaries.
 
 In the source, two linearly independent directions \(u,v\) with \(\abs{A_u(f)}=\abs{A_v(f)}=2\) force \(\abs{T_f-T_f}\ge(2p-1)^2\) \cite[Lemma~6.4]{BPT}.
 The value \(\delta(G_3,H_3)=25\) is already in the source, by computer \cite[\S6.4]{BPT}.
@@ -124,7 +125,7 @@ Its residual class in Corollary~\ref{cor:reduction} is therefore smaller.
 An issue opened on 2026-09-17 in the public repository trureturing of the-omega-institute \cite{trureturing} isolated the remaining inequality in the case where the directions \(u\) with \(\abs{A_u(f)}=2\) lie on one line through \(0\).
 
 The setting, the conjecture, the fibre formula and the cycle identity used here are due to Barcau, Pa\c{s}ol and \c{T}urca\c{s} \cite{BPT}, as are the two-direction lemma and the bound \(3p^2-p-1\).
-We make no claim of priority or novelty.
+The proofs given here are by the author, with AI assistance as described in the section on the use of AI at the end of the paper.
 
 Sections~\ref{sec:setting}--\ref{sec:corollaries} prove every statement by hand, with no computational step; Section~\ref{sec:computer} describes computer checks, which are evidence only, and the state of formalization.
 
@@ -742,6 +743,10 @@ R.~Leshner, with Codex, \emph{Square-plane transversal difference number at \(p=
 \url{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6492};
 README, section ``A projection bound for every odd prime'':
 \url{https://github.com/rleshner/open-math-agents/blob/ba804a2813650e214c5172a1f484b1c1eda5edd8/research/transversal-seven/README.md}.
+
+\bibitem{mapika}
+Mapika, GitHub pull request~\#18224 to lefttosolve2/open-math-agents: a proof of \cite[Conjecture~6.2]{BPT} for every odd prime, formalized in Lean (file \texttt{proofs/arxiv-2606.27961.lean}); opened 2026-11-28 (02:45 UTC), merged 08:51 UTC; not checked by us.
+\url{https://github.com/lefttosolve2/open-math-agents/pull/18224}.
 
 \bibitem{automath}
 chy4pro/automath, problem folder \texttt{tdn\_2606\_27961}, unpublished working notes, 2026; commit \texttt{5542184}, read on 2026-11-27.

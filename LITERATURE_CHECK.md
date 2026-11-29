@@ -1,6 +1,6 @@
 # Literature and priority check
 
-- **Date:** 2026-11-27 (one priority check before the work started; it must be re-run before any public release).
+- **Date:** 2026-11-27 (a priority check before the work started, and a re-check before release later the same day; see the update below).
 - **Question:** has anyone proved or refuted Conjecture 6.2 of Barcau, Paşol and Ţurcaş, or proved the line-direction lemma or its corollaries?
 - **Update (pre-release re-check, 2026-11-27):** the line-direction lemma (if some $A_u$ lies in an affine line, then $\lvert T-T\rvert\ge(2p-1)^2$) was posted publicly earlier on the same day by Robert Leshner with Codex, in [open-math-agents pull request #6492](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6492) (opened 2026-11-27, 12:56 UTC; [README at commit `ba804a2`](https://github.com/rleshner/open-math-agents/blob/ba804a2813650e214c5172a1f484b1c1eda5edd8/research/transversal-seven/README.md), section "A projection bound for every odd prime"). Their proof uses a basis change, a shear, a projection onto a cyclic transversal and Kneser's theorem; ours is independent and avoids Kneser's theorem. With the count of `PROOF.md` §5 their lemma gives Corollaries 2–4. The pull request also claims a computer-assisted proof that $\delta=169$ at $p=7$ (unreviewed, not checked by us). We claim no priority. The short answer below is the first check, before this was found.
 - **Short answer:** the conjecture is open for $p\ge7$. The source itself settles $p=3$ and $p=5$ by computer. Two AI-assisted groups touched the problem and went dormant; one of them (automath) has an unpublished special case of our main theorem that already gives Corollaries 2 and 4. We claim no priority.
@@ -61,7 +61,7 @@ Not completed on 2026-11-27: UnsolvedMath and Google Scholar "cited by" (both be
 
 Notes:
 - **The step from "$\lvert A_u\rvert=2$" to "$A_u$ on a line" is small.** A two-point set always lies on a line, so the automath statement is a special case of Theorem 1. Corollaries 2 and 4 follow from the automath statement by the same count. The extension to any collinear $A_u$ is also in pull request #6492 (Leshner with Codex), posted earlier on 2026-11-27; full credit goes to automath for the reduction and to Leshner with Codex for the lemma.
-- **No file of the automath or trureturing projects was executed or copied.** Their notes were read as data.
+- **No file of the automath or trureturing projects was executed or copied.** Their notes were only read.
 - **The source's own $p=3$ and $p=5$ results** were not re-certified here. Our scripts share no code with the authors' repository.
 
 ## Related methods

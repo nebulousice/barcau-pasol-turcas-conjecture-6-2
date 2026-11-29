@@ -23,7 +23,7 @@ Package reviewed: `PROOF.md` (blob `345528f0d462`), `check_L1.py` (blob `c31bdce
   - Why it matters: a reader would take these steps as machine-tested. It does not affect correctness, because the proof does not depend on the script.
 - **Two optional notes:** a sentence comparing $3p^2-2$ with the source's $3p^2-p-1$ said "for $p\ge5$" where "for every odd $p$" is also true; and a bound variable was named twice in the Lean plan.
 - **Reruns:** every archived run was repeated from a clean copy of the commit; the outputs were identical apart from timings.
-- **Independent checks** (the referee's own code, kept in session scratch space and not archived):
+- **Independent checks** (the referee's own code, not archived):
   - a NumPy scan of all $9^8=43{,}046{,}721$ functions with $f(0)=0$ at $p=3$ (1,134.6 s): 704,214 functions with a line direction (4,374 with two line subspaces), the same histogram as the archived run, column minima 10 and 5, and zero violations of Theorem 1 (a), (b), (c), Corollary 2 and Lemma A;
   - transversals built directly as $p$ cosets of a cyclic subgroup, with local search: 0 violations, minima 25 / 10 / 5 at $p=3$, 85 / 19 / 9 at $p=5$, 437 / 61 / 31 at $p=7$.
 - **Disclosure:** a file read printed more of the working brief than intended (past its statement section); the referee used only the statement section.
@@ -31,7 +31,7 @@ Package reviewed: `PROOF.md` (blob `345528f0d462`), `check_L1.py` (blob `c31bdce
 ### Adversarial referee (Claude Fable): **accept**, 0 issues
 
 - Assumed the proof was wrong and tried to break every lemma by hand and by independent computation; nothing broke.
-- **Attacks tried** (own code, kept in session scratch space and not archived):
+- **Attacks tried** (own code, not archived):
   - an exhaustive scan at $p=3$ testing collinearity against every affine line, not only lines parallel to $u$: the same 704,214 functions, least total 25, least column sum 10, least zero column 5, identical histogram;
   - all 256 functions at $p=2$;
   - Lemma F exhaustively on 18 pairs $(Z,K)$ satisfying hypothesis (O), including the non-cyclic groups $\mathbb{Z}/2\times\mathbb{Z}/4$, $\mathbb{Z}/2\times\mathbb{Z}/8$, $\mathbb{Z}/3\times\mathbb{Z}/9$, $(\mathbb{Z}/4)^2$ and $\mathbb{Z}/2\times\mathbb{Z}/12$: no violation;
@@ -41,7 +41,7 @@ Package reviewed: `PROOF.md` (blob `345528f0d462`), `check_L1.py` (blob `c31bdce
 - **Remarks (no change requested):** hypothesis (O) of Lemma F is sufficient but not necessary; the random runs at $p\ge5$ are far from the extremal regime; one shard of the $p=3$ run reports a column minimum of 11 instead of 10, which is correct because the functions attaining 10 fall in the other shards.
 - **Disclosure:** a file read printed the working brief through its plan section, including a sketch of the lemma. The referee did not read the author's plans or working notes, and based every finding on the proof, the source and its own computations. This partial loss of blindness is recorded.
 
-### Consolidation (Claude Opus 5.5)
+### Fixes after round 1 (Claude Opus 5.5)
 
 1 issue fixed, 0 rebutted, 0 open; the 2 optional notes were also applied. No argument of the proof changed.
 
@@ -67,7 +67,7 @@ The round 2 referees review the working version at `1c9f155`, not these files.
 
 ## External cross-checks (2026-11-27)
 
-The owner gave the referee prompt in `external_checks/` (pipeline repository) to two outside models, ChatGPT and Gemini, in separate sessions.
+The author gave the referee prompt to two outside models, ChatGPT and Gemini, in separate sessions.
 
 - **Both:** no mathematical error or proof gap in Sections 2–6 (setting, fibre formula, cycle identity, the parallel, cyclic, cross and cover lemmas, Claims A–D, the count, parts (b) and (c), and all corollaries). Both supplied a $p=5$ example with a three-point collinear $A_u(f)$, confirming that the theorem covers more than the two-point case (independently re-checked: $A_u=\{(0,0),(1,0),(2,0)\}$).
 - **One gap, provenance only:** the credit to the automath notes could not be verified from the paper. Response: the links are now pinned to commit `5542184` of the public repository chy4pro/automath, with the exact lines of the note that states the one-2-direction claim (`notes/selection/selection_0824.md`, lines 36–40).
